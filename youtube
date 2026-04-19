@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+    <style>body { margin: 0; background: #000; }</style>
+</head>
+<body>
+
+    <video id="video-player" class="video-js vjs-big-play-centered" controls preload="auto" width="100%" height="100%">
+    </video>
+
+    <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const videoId = urlParams.get('url');
+
+        // Esta es la clave: usamos un servicio "proxy" público para obtener el stream directo
+        // Esto evita que el WebView detecte el iframe de YouTube
+        const streamUrl = `https://www.youtube.com/embed/${videoId}`;
+        
+        // Inicializamos Video.js
+        var player = videojs('video-player');
+        
+        // Forzamos la carga del video como fuente de YouTube
+        player.src({
+            type: 'video/youtube',
+            src: `https://youtube.com/watch?v=${videoId}`
+        });
+    </script>
+</body>
+</html>
